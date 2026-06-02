@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tejiendo Mundos | Catálogo de Amigurumis</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>Tejiendo <span>Mundos</span></h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="tienda.html" class="active">Tienda / Categorías</a></li>
+                <li><a href="personalizados.html">Personalizados</a></li>
+            </ul>
+        </nav>
+        <div class="redes-nav">
+            <a href="https://instagram.com/tejiendomundos.arg" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/5492657657555" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </header>
+
+    <main>
+        <div class="tienda-container">
+            <div class="tienda-header">
+                <h1>Nuestras Colecciones</h1>
+                <p>Explorá nuestro catálogo exclusivo. Hechos totalmente a mano con la mejor terminación.</p>
+                
+                <div class="categories-filter">
+                    <button class="category-btn active" data-category="todos">Todos</button>
+                    <button class="category-btn" data-category="anime">Anime</button>
+                    <button class="category-btn" data-category="animales">Animales</button>
+                    <button class="category-btn" data-category="llaveros">Llaveros</button>
+                    <button class="category-btn" data-category="gorros">Gorros</button>
+                    <button class="category-btn" data-category="bufandas">Bufandas</button>
+                    <button class="category-btn" data-category="regalos">Regalos</button>
+                </div>
+            </div>
+
+            <div class="products-grid">
+                
+                <div class="product-card" data-category="anime">
+                    <span class="product-badge">Popular</span>
+                    <div class="product-img-placeholder">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        <span>Foto de Goku Chibi</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Goku Chibi Premium</h3>
+                        <p class="price">$12.500</p>
+                        <p class="details">Tejido con hilos de la más alta calidad, ideal para fanáticos de Dragon Ball.</p>
+                        <a href="https://wa.me/5492657657555?text=Hola!%20Me%20interesa%20el%20Goku%20Chibi" target="_blank" class="btn-buy">
+                            <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="animales">
+                    <div class="product-img-placeholder">
+                        <i class="fas fa-paw"></i>
+                        <span>Foto de Gatito</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gatito Tierno</h3>
+                        <p class="price">$8.500</p>
+                        <p class="details">Un compañero suave y adorable. Relleno con vellón siliconado que mantiene la forma.</p>
+                        <a href="https://wa.me/5492657657555?text=Hola!%20Me%20interesa%20el%20Gatito%20Tierno" target="_blank" class="btn-buy">
+                            <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="gorros">
+                    <span class="product-badge">Novedad</span>
+                    <div class="product-img-placeholder">
+                        <i class="fas fa-hat-cowboy"></i>
+                        <span>Foto Gorro Pikachu</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gorro Pikachu con Orejitas</h3>
+                        <p class="price">$15.000</p>
+                        <p class="details">Súper abrigado y divertido. Hecho a medida con terminaciones invisibles.</p>
+                        <a href="https://wa.me/5492657657555?text=Hola!%20Me%20interesa%20el%20Gorro%20Pikachu" target="_blank" class="btn-buy">
+                            <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const botones = document.querySelectorAll(".category-btn");
+            const productos = document.querySelectorAll(".product-card");
+
+            // Función principal para filtrar
+            function filtrarProductos(categoria) {
+                // Cambiar clase activa en los botones
+                botones.forEach(btn => {
+                    if (btn.getAttribute("data-category") === categoria) {
+                        btn.classList.add("active");
+                    } else {
+                        btn.classList.remove("active");
+                    }
+                });
+
+                // Mostrar u ocultar las tarjetas de productos
+                productos.forEach(producto => {
+                    const catProducto = producto.getAttribute("data-category");
+                    if (categoria === "todos" || catProducto === categoria) {
+                        producto.style.display = "block";
+                    } else {
+                        producto.style.display = "none";
+                    }
+                });
+            }
+
+            // Escuchar los clicks en los botones de la tienda
+            botones.forEach(boton => {
+                boton.addEventListener("click", () => {
+                    const categoriaSeleccionada = boton.getAttribute("data-category");
+                    filtrarProductos(categoriaSeleccionada);
+                });
+            });
+
+            // Comprobar si viene una categoría específica desde la Home (Ej: tienda.html?cat=anime)
+            const urlParams = new URLSearchParams(window.location.search);
+            const catUrl = urlParams.get('cat');
+            
+            if (catUrl) {
+                filtrarProductos(catUrl);
+            }
+        });
+    </script>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
